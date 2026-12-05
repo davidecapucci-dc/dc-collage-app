@@ -137,6 +137,7 @@ final class DC_Collage_PWA {
 
 	private static function send_sw() {
 		$scope = self::app_path();
+		$plug  = (string) wp_parse_url( plugins_url( '', __FILE__ ), PHP_URL_PATH ); // cartella del plugin, qualunque nome abbia
 		$ver   = self::SW_VER . '-' . DC_Collage_App::VERSION;
 		$js    = <<<JS
 /* DC Collage App service worker: solo l'app, mai il resto del sito. */
@@ -162,7 +163,7 @@ self.addEventListener('fetch',e=>{
     })());
     return;
   }
-  if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'||(u.origin===location.origin&&u.pathname.indexOf('/dc-collage-app/icons/')!==-1)){
+  if(u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com'||(u.origin===location.origin&&(u.pathname.indexOf('$plug/icons/')===0||u.pathname.indexOf('$plug/luts/')===0))){
     e.respondWith(caches.open(V).then(async c=>{ const m=await c.match(r); if(m) return m; const res=await fetch(r); if(res.ok||res.type==='opaque') c.put(r,res.clone()); return res; }));
   }
 });

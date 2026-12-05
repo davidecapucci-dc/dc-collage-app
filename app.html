@@ -913,7 +913,6 @@ window.DC_I18N={
 'Mostra meno':['Show less','Weniger anzeigen','Afficher moins','Mostrar menos','Mostrar menos'],
 'Questo dispositivo non può codificare l\'audio: video fluido ma senza audio':['This device cannot encode audio: smooth video, but without sound','Dieses Gerät kann keinen Ton kodieren: flüssiges Video, aber ohne Ton','Cet appareil ne peut pas encoder l\'audio : vidéo fluide mais sans son','Este dispositivo no puede codificar el audio: vídeo fluido pero sin sonido','Este dispositivo não consegue codificar o áudio: vídeo fluido, mas sem som'],
 'Nessuna':['None','Keine','Aucune','Ninguna','Nenhuma'],
-'Log generico (Insta360)':['Generic log (Insta360)','Generisches Log (Insta360)','Log générique (Insta360)','Log genérico (Insta360)','Log genérico (Insta360)'],
 'HLG (iPhone / Android HDR)':['HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)'],
 'suggerito':['suggested','empfohlen','suggéré','sugerido','sugerido'],
 'Intensità LUT':['LUT strength','LUT-Stärke','Intensité LUT','Intensidad LUT','Intensidade LUT'],
@@ -924,7 +923,10 @@ window.DC_I18N={
 'Rilevato HLG (video HDR): se appare spento o piatto, prova la conversione HLG':['HLG (HDR video) detected: if it looks dull or flat, try the HLG conversion','HLG (HDR-Video) erkannt: wirkt es matt oder flach, probiere die HLG-Umwandlung','HLG (vidéo HDR) détecté : s\'il paraît terne ou plat, essayez la conversion HLG','HLG (vídeo HDR) detectado: si se ve apagado o plano, prueba la conversión HLG','HLG (vídeo HDR) detectado: se parecer sem brilho ou plano, experimente a conversão HLG'],
 'Rilevato HDR10 (PQ): se appare spento o piatto, prova la conversione HDR10':['HDR10 (PQ) detected: if it looks dull or flat, try the HDR10 conversion','HDR10 (PQ) erkannt: wirkt es matt oder flach, probiere die HDR10-Umwandlung','HDR10 (PQ) détecté : s\'il paraît terne ou plat, essayez la conversion HDR10','HDR10 (PQ) detectado: si se ve apagado o plano, prueba la conversión HDR10','HDR10 (PQ) detectado: se parecer sem brilho ou plano, experimente a conversão HDR10'],
 'Gamut Rec.2020 senza HDR: potrebbe essere Apple Log, prova il profilo':['Rec.2020 gamut without HDR: it may be Apple Log, try the profile','Rec.2020-Gamut ohne HDR: könnte Apple Log sein, probiere das Profil','Gamut Rec.2020 sans HDR : peut-être Apple Log, essayez le profil','Gamut Rec.2020 sin HDR: podría ser Apple Log, prueba el perfil','Gamut Rec.2020 sem HDR: pode ser Apple Log, experimente o perfil'],
-'File DJI: se girato in D-Log M, scegli il profilo qui sopra':['DJI file: if shot in D-Log M, pick the profile above','DJI-Datei: wenn in D-Log M gefilmt, wähle oben das Profil','Fichier DJI : si tourné en D-Log M, choisissez le profil ci-dessus','Archivo DJI: si se grabó en D-Log M, elige el perfil de arriba','Arquivo DJI: se gravado em D-Log M, escolha o perfil acima'],
+'Log generico (altre camere)':['Generic log (other cameras)','Generisches Log (andere Kameras)','Log générique (autres caméras)','Log genérico (otras cámaras)','Log genérico (outras câmeras)'],
+'Caricamento del profilo…':['Loading profile…','Profil wird geladen…','Chargement du profil…','Cargando perfil…','Carregando perfil…'],
+'Profilo non disponibile: riprova':['Profile unavailable: try again','Profil nicht verfügbar: erneut versuchen','Profil indisponible : réessayez','Perfil no disponible: inténtalo de nuevo','Perfil indisponível: tente novamente'],
+'File DJI: scegli il profilo della tua camera qui sopra':['DJI file: pick your camera\'s profile above','DJI-Datei: wähle oben das Profil deiner Kamera','Fichier DJI : choisissez le profil de votre caméra ci-dessus','Archivo DJI: elige arriba el perfil de tu cámara','Arquivo DJI: escolha acima o perfil da sua câmera'],
 'Filtri e colore':['Filters & colour','Filter & Farbe','Filtres et couleur','Filtros y color','Filtros e cor'],
 'Originale':['Original','Original','Original','Original','Original'],
 'B/N':['B/W','S/W','N&B','B/N','P&B'],
@@ -1107,8 +1109,7 @@ function fxMatrix(f){
 const LUT_N=33;
 const PRIM={
   r709:{r:[.64,.33],g:[.30,.60],b:[.15,.06],w:[.3127,.3290]},
-  r2020:{r:[.708,.292],g:[.170,.797],b:[.131,.046],w:[.3127,.3290]},
-  dgamut:{r:[.71,.31],g:[.21,.88],b:[.09,-.08],w:[.3127,.3290]}
+  r2020:{r:[.708,.292],g:[.170,.797],b:[.131,.046],w:[.3127,.3290]}
 };
 const inv3=m=>{ const [a,b,c,d,e,f,g,h,i]=m, A=e*i-f*h, B=-(d*i-f*g), C=d*h-e*g, D=a*A+b*B+c*C;
   return [A/D,-(b*i-c*h)/D,(b*f-c*e)/D,B/D,(a*i-c*g)/D,-(a*f-c*d)/D,C/D,-(a*h-b*g)/D,(a*e-b*d)/D]; };
@@ -1120,25 +1121,27 @@ function rgb2xyz(p){
 }
 const gamutTo709=name=>mul3(inv3(rgb2xyz(PRIM.r709)),rgb2xyz(PRIM[name]));
 /* curve di decodifica: segnale 0..1 → luce lineare di scena (0,18 = grigio medio) */
-const decDLog=y=>y<=0.14?(y-0.0929)/6.025:(Math.pow(10,(y-0.584555)/0.256663)-0.0108)/0.9892;
-const decApple=p=>{ const R0=-0.05641088,Rt=0.01,c=47.28711236,be=0.00964052,ga=0.08550479,de=0.69336945;
-  return p>=c*(Rt-R0)*(Rt-R0)?Math.pow(2,(p-de)/ga)-be:Math.sqrt(Math.max(0,p)/c)+R0; };
 const decGen=y=>Math.max(0,0.18*Math.pow(2,(y-0.45)/0.11)-0.003);
 const decHLG=e=>{ const a=0.17883277,b=0.28466892,c=0.55991073; return e<=0.5?e*e/3:(Math.exp((e-c)/a)+b)/12; };
 const decPQ=e=>{ const m1=2610/16384,m2=2523/4096*128,c1=3424/4096,c2=2413/4096*32,c3=2392/4096*32; const p=Math.pow(Math.max(e,0),1/m2);
   return Math.pow(Math.max(p-c1,0)/(c2-c3*p),1/m1)*10000; };
+/* file: LUT ufficiale del produttore (luts/<file>.bin, caricata solo quando serve). Senza file: curva calcolata. */
 const LUT_PROFILES=[
-  {id:'dlogm',n:'DJI D-Log M',dec:decDLog,gamut:'r709',con:.3},
-  {id:'dlog',n:'DJI D-Log',dec:decDLog,gamut:'dgamut',con:.3},
-  {id:'alog',n:'Apple Log',dec:decApple,gamut:'r2020',con:.3},
-  {id:'ilog',n:'Log generico (Insta360)',dec:decGen,gamut:'r709',con:.3},
+  {id:'dlog4p',n:'DJI Pocket 4P · D-Log',file:'dlog4p'},
+  {id:'dlog2_4p',n:'DJI Pocket 4P · D-Log2',file:'dlog2_4p'},
+  {id:'dlogm_a6',n:'DJI Action 6 · D-Log M',file:'dlogm_a6'},
+  {id:'dlogm_nano',n:'DJI Osmo Nano / Action 4 · D-Log M',file:'dlogm_nano'},
+  {id:'ilog_luna',n:'Insta360 Luna · I-Log',file:'ilog_luna'},
+  {id:'ilog_go',n:'Insta360 GO Ultra · I-Log',file:'ilog_go'},
+  {id:'alog',n:'Apple Log',file:'alog'},
   {id:'hlg',n:'HLG (iPhone / Android HDR)',hdr:'hlg',gamut:'r2020',con:0},
-  {id:'pq',n:'HDR10 (PQ)',hdr:'pq',gamut:'r2020',con:0}
+  {id:'pq',n:'HDR10 (PQ)',hdr:'pq',gamut:'r2020',con:0},
+  {id:'ilog',n:'Log generico (altre camere)',dec:decGen,gamut:'r709',con:.3}
 ];
 const shoulder=x=>x<=0.8?x:0.8+0.2*Math.tanh((x-0.8)/0.2);
 const oetf=x=>x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055;
 function buildLut(id,N){
-  const P=LUT_PROFILES.find(q=>q.id===id); if(!P) return null; N=N||LUT_N;
+  const P=LUT_PROFILES.find(q=>q.id===id); if(!P||P.file) return null; N=N||LUT_N;
   const G=gamutTo709(P.gamut), out=new Uint8ClampedArray(N*N*N*4); let o=0;
   for(let b=0;b<N;b++) for(let g=0;g<N;g++) for(let r=0;r<N;r++){
     let v;
@@ -1192,10 +1195,29 @@ function lutApplyCPU(d,L,k){
 
 /* registro LUT: i dati stanno qui (non nello stato, così annulla/ripeti restano leggeri); il pannello salva solo {id,k} */
 const LUTS={}, CUSTOM=[];
+const LUT_PENDING=new Set(), lutKnown=id=>LUT_PROFILES.some(q=>q.id===id)||!!LUTS[id];
+const lutsReady=()=>Promise.all([...LUT_PENDING]);
+/* .bin = 1 byte lato N + RGB 8 bit compresso (deflate-raw) con differenza sul rosso: si rimette com'era e si ottiene la LUT */
+async function lutLoadFile(P){
+  if(!window.DecompressionStream) throw new Error('nods');
+  const base=(window.DCCOLLAGE&&DCCOLLAGE.luts)||'luts/', r=await fetch(base+P.file+'.bin',{credentials:'same-origin'});
+  if(!r.ok) throw new Error('http '+r.status);
+  const u8=new Uint8Array(await r.arrayBuffer()), N=u8[0];
+  const d=new Uint8Array(await new Response(new Blob([u8.subarray(1)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  if(N<2||d.length!==N*N*N*3) throw new Error('formato');
+  const n=N*N*N, out=new Uint8ClampedArray(n*4);
+  for(let i=0;i<n;i++){ const x=i%N; for(let c=0;c<3;c++){ if(x) d[i*3+c]=(d[i*3+c]+d[(i-1)*3+c])&255; out[i*4+c]=d[i*3+c]; } out[i*4+3]=255; }
+  return {id:P.id,name:P.n,size:N,rgba:out};
+}
+function lutDrop(id){ [].concat(...S.sl.map(sl=>sl.panels),S.pano).forEach(p=>{ if(p.lut&&p.lut.id===id) p.lut=null; }); }
 function lutGet(id){
   if(!id) return null;
-  if(!LUTS[id]&&id.indexOf('cube:')!==0){ try{ LUTS[id]=buildLut(id); }catch(e){ LUTS[id]=null; } }
-  return LUTS[id]||null;
+  if(LUTS[id]!==undefined) return LUTS[id]||null;
+  const P=LUT_PROFILES.find(q=>q.id===id); if(!P) return null;
+  if(!P.file){ try{ LUTS[id]=buildLut(id); }catch(e){ LUTS[id]=false; } return LUTS[id]||null; }
+  LUTS[id]=null;   // in caricamento
+  const pr=lutLoadFile(P).then(L=>{ LUTS[id]=L; },e=>{ delete LUTS[id]; lutDrop(id); toast(tr('Profilo non disponibile: riprova')); }).then(()=>{ LUT_PENDING.delete(pr); render(); syncMedia(); });
+  LUT_PENDING.add(pr); return null;
 }
 function lutAddCustom(L,name){
   const id='cube:'+Date.now().toString(36)+CUSTOM.length; L.id=id; L.name=name; LUTS[id]=L; CUSTOM.push(id);
@@ -1888,7 +1910,7 @@ $('fxAll').onclick=()=>{ const sp=selPanel(), f=sp.p.fx, l=sp.p.lut; setFx(()=>f
 /* ---- Log → Rec.709: scelta profilo, intensità, .cube dell'utente, suggerimento dal file ---- */
 function setLut(fn,all){
   const sp=selPanel(); const list=(all&&!sp.pano)?sp.sl.panels.slice(0,sp.n):[sp.p];
-  list.forEach(p=>{ const n=fn(p.lut||null); p.lut=(n&&n.id&&lutGet(n.id))?n:null; });
+  list.forEach(p=>{ const n=fn(p.lut||null); p.lut=(n&&n.id&&lutKnown(n.id))?n:null; if(p.lut) lutGet(p.lut.id); });
   syncMedia(); render();
 }
 function syncLut(p){
@@ -1899,7 +1921,7 @@ function syncLut(p){
     if(hint&&hint.id===pr.id&&!cur){ const sm=document.createElement('small'); sm.textContent=tr('suggerito'); b.appendChild(sm); }
     b.onclick=()=>setLut(old=>pr.id?{id:pr.id,k:old?old.k:100}:null); box.appendChild(b); });
   $('lutKRow').hidden=!cur; $('lutK').value=p.lut?p.lut.k:100; $('lutKOut').textContent=(p.lut?p.lut.k:100)+'%';
-  const h=$('lutHint'); h.hidden=!(hint&&!cur); if(!h.hidden) h.textContent=tr(hint.why);
+  const h=$('lutHint'), busyL=cur&&LUTS[cur]===null; h.hidden=!(busyL||(hint&&!cur)); if(!h.hidden) h.textContent=tr(busyL?'Caricamento del profilo…':hint.why);
 }
 $('lutK').oninput=e=>setLut(old=>old?{id:old.id,k:+e.target.value}:old);
 $('lutLoad').onclick=()=>{ $('lutFile').value=''; $('lutFile').click(); };
@@ -1932,7 +1954,7 @@ async function probeLog(file){
       }
     }
   }
-  if(/^DJI_/i.test(file.name)) return {id:'dlogm',why:'File DJI: se girato in D-Log M, scegli il profilo qui sopra'};
+  if(/^DJI_/i.test(file.name)) return {id:null,why:'File DJI: scegli il profilo della tua camera qui sopra'};
   return null;
 }
 /* taglio */
@@ -2158,6 +2180,7 @@ async function saveEverything(){
   const N=S.sl.length, mime=pickMime(); let hasV=false; for(let i=0;i<N;i++) if(slideVideos(i).length) hasV=true;
   if(!hasV||mime===null) return saveSlides([...Array(N).keys()]);
   if(document.fonts) await document.fonts.ready;
+  await lutsReady();
   const stamp=new Date().toISOString().slice(0,16).replace(/[-:T]/g,''), items=[];
   for(let i=0;i<N;i++){
     if(slideVideos(i).length){ const r=await recordSlide(i,true); if(!r) return; items.push(r); }
@@ -2399,6 +2422,7 @@ async function wcRecord(o){
   }catch(e){ try{venc.close();}catch(_){} throw e; }
 }
 async function recordSlide(i,collect){
+  if(LUT_PENDING.size) await lutsReady();
   if(busy) return; const mime=pickMime(); if(mime===null){ toast(tr('Questo browser non può registrare video: prova Safari o Chrome aggiornati')); return; }
   const vids=slideVideos(i); if(!vids.length) return;
   busy=true; REC=true;
@@ -2540,6 +2564,7 @@ async function saveSlides(list){
   if(busy) return; busy=true;
   try{
     if(document.fonts) await document.fonts.ready;
+    await lutsReady();
     const stamp=new Date().toISOString().slice(0,16).replace(/[-:T]/g,'');
     const items=[];
     for(const i of list){ items.push({blob:await renderSlideBlob(i), name:`collage_${stamp}_${String(i+1).padStart(2,'0')}.jpg`}); }

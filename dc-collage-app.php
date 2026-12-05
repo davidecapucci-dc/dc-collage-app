@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DC Collage App
  * Description: Editor di collage a strisce e griglia (foto e video, JPG e MP4 per Instagram) riservato agli utenti registrati. Pagina: /dcollage/ · Shortcode: [dc_collage_link]
- * Version: 1.10.0
+ * Version: 1.10.1
  * Author: Davide Capucci
  * Requires at least: 6.2
  * Requires PHP: 7.4
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class DC_Collage_App {
-	const VERSION     = '1.10.0';
+	const VERSION     = '1.10.1';
 	const LANGS       = array( 'en' => 'en_US', 'it' => 'it_IT', 'de' => 'de_DE', 'fr' => 'fr_FR', 'es' => 'es_ES', 'pt' => 'pt_BR' );
 	const LANG_NAMES  = array( 'en' => 'English', 'it' => 'Italiano', 'de' => 'Deutsch', 'fr' => 'Français', 'es' => 'Español', 'pt' => 'Português' );
 	/** Pagine (slug) che seguono la lingua dell'utente: app + pagine di Ultimate Member. */
@@ -141,6 +141,7 @@ final class DC_Collage_App {
 			'nonce' => wp_create_nonce( 'wp_rest' ),
 			'lang'  => self::current_lang(),
 			'icon'  => DC_Collage_PWA::icon_urls()['192'],
+			'luts'  => plugins_url( 'luts/', __FILE__ ), // LUT ufficiali (Log → Rec.709), caricate solo quando servono.
 			'user'  => array(
 				'name'   => $user->display_name,
 				'avatar' => $avatar,
