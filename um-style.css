@@ -1,0 +1,66 @@
+/* DC Collage: Ultimate Member nello stile di davidecapucci.com (tortora #B4A996, raggio 10px, Syne). */
+:root{--dc-ink:#1d1c1a;--dc-muted:#6f695f;--dc-line:#e2ddd4;--dc-panel:#f6f4f0;--dc-taupe:#b4a996;--dc-taupe-d:#9a8e79;--dc-gold:#c8a96a;--dc-err:#a4402f}
+.um{font-family:Syne,Arial,Helvetica,sans-serif!important;color:var(--dc-ink)}
+.um *{font-family:inherit}
+/* Moduli: accesso, registrazione, password */
+.dc-um-wrap{padding-top:56px;display:flow-root}
+.um.um-login,.um.um-register,.um.um-password{width:auto!important;max-width:480px!important;margin:0 auto 8px!important;padding:36px 32px 28px!important;background:var(--dc-panel);border:1px solid var(--dc-line);border-radius:10px;box-sizing:border-box}
+@media (max-width:520px){.dc-um-wrap{padding-top:28px}.um.um-login,.um.um-register,.um.um-password{padding:26px 20px 22px!important}}
+.um .um-field{padding-top:16px!important}
+.um .um-field-label{margin-bottom:8px!important}
+.um .um-field-label label{font-size:13px!important;font-weight:600!important;letter-spacing:.02em;color:var(--dc-ink)!important;line-height:1.3!important}
+.um .um-form input[type=text],.um .um-form input[type=email],.um .um-form input[type=password],.um .um-form input[type=tel],.um .um-form input[type=url],.um .um-form input[type=number],.um .um-form textarea,.um .um-form select{background:#fff!important;border:1px solid var(--dc-line)!important;border-radius:10px!important;min-height:48px!important;padding:0 14px!important;font-size:15px!important;color:var(--dc-ink)!important;box-shadow:none!important;transition:border-color .2s,box-shadow .2s}
+.um .um-form textarea{padding:12px 14px!important}
+.um .um-form input:focus,.um .um-form textarea:focus,.um .um-form select:focus{border-color:var(--dc-taupe)!important;box-shadow:0 0 0 3px rgba(180,169,150,.28)!important;outline:none!important}
+.um .um-form input::placeholder{color:#a39c90!important}
+.um .um-field-error{background:var(--dc-err)!important;border-radius:6px!important}
+.um .um-field-error .um-field-arrow{color:var(--dc-err)!important}
+.um-field-checkbox-state i,.um-field-radio-state i{color:var(--dc-taupe)!important}
+.um .um-col-alt{margin-top:22px!important}
+/* Pulsanti come sul sito */
+.um .um-button,.um input[type=submit].um-button,.um a.um-button{background:var(--dc-taupe)!important;color:#fff!important;border:1px solid var(--dc-taupe)!important;border-radius:10px!important;min-height:48px!important;font-size:15px!important;font-weight:600!important;letter-spacing:.01em;box-shadow:none!important;transition:background .2s,border-color .2s,transform .1s}
+.um .um-button:hover,.um a.um-button:hover{background:var(--dc-taupe-d)!important;border-color:var(--dc-taupe-d)!important}
+.um .um-button:active{transform:translateY(1px)}
+.um .um-button.um-alt,.um input[type=submit].um-button.um-alt,.um a.um-button.um-alt{background:transparent!important;color:var(--dc-ink)!important;border:1px solid var(--dc-taupe)!important}
+.um .um-button.um-alt:hover,.um a.um-button.um-alt:hover{background:#fff!important}
+.um a.um-link-alt,.um .um-field a{color:var(--dc-muted)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--dc-line)}
+.um a.um-link-alt:hover,.um .um-field a:hover{color:var(--dc-ink)!important;text-decoration-color:var(--dc-gold)}
+.um-postmessage,.um .um-notice{border-radius:10px!important;font-family:Syne,Arial,sans-serif}
+.um .um-notice.success{background:#6f8a5c!important}
+.um .um-notice.err{background:var(--dc-err)!important}
+/* Profilo */
+.um-profile .um-cover{border-radius:10px;overflow:hidden;background:var(--dc-panel)!important}
+.um-profile .um-cover-add{color:var(--dc-muted)!important}
+.um-profile .um-profile-photo a.um-profile-photo-img{border:4px solid #fff!important;box-shadow:0 0 0 1px var(--dc-line)}
+.um-profile .um-name a{color:var(--dc-ink)!important;font-weight:700!important;letter-spacing:-.01em}
+.um-profile .um-profile-nav{background:var(--dc-panel)!important;border-radius:10px;border:1px solid var(--dc-line)}
+.um-profile .um-profile-nav-item a{color:var(--dc-muted)!important;border-radius:8px}
+.um-profile .um-profile-nav-item.active a,.um-profile .um-profile-nav-item a:hover{background:var(--dc-taupe)!important;color:#fff!important}
+.um-profile .um-profile-edit-a,.um-profile .um-profile-edit a{color:var(--dc-taupe)!important}
+.um-profile .um-profile-headericon a{color:var(--dc-muted)!important}
+/* Account */
+.um-account .um-account-side li a{border-radius:8px;color:var(--dc-muted)!important;background:transparent!important}
+.um-account .um-account-side li a.current,.um-account .um-account-side li a:hover{background:var(--dc-panel)!important;color:var(--dc-ink)!important}
+.um-account .um-account-side li a.current .um-account-icon i{color:var(--dc-gold)!important}
+.um-account .um-account-heading{font-weight:700!important;letter-spacing:-.01em}
+.um-account-main{background:#fff}
+/* Elenco membri */
+.um-directory .um-member{border:1px solid var(--dc-line)!important;border-radius:10px!important;box-shadow:none!important;overflow:hidden}
+.um-directory .um-member-name a{color:var(--dc-ink)!important}
+.um-directory .um-search,.um-directory .um-member-directory-header{border-radius:10px}
+/* Selettore lingua */
+.dc-langs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:480px;margin:18px auto 56px;padding:0 16px;box-sizing:border-box;font-family:Syne,Arial,sans-serif}
+.dc-langs a{font-size:12px;line-height:1;padding:8px 12px;border:1px solid var(--dc-line);border-radius:999px;color:var(--dc-muted);text-decoration:none;transition:border-color .2s,color .2s}
+.dc-langs a:hover{border-color:var(--dc-taupe);color:var(--dc-ink)}
+.dc-langs a.on{background:var(--dc-taupe);border-color:var(--dc-taupe);color:#fff}
+.dc-langs a:focus-visible,.um .um-button:focus-visible{outline:2px solid var(--dc-gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.um *,.dc-langs a{transition:none!important}}
+.um-account .um-account-meta a,.um-account .um-account-name a,.um-account .um-account-meta-img a+div a,.um a.um-account-link{color:var(--dc-taupe-d)!important}
+.um-account .um-account-meta a:hover{color:var(--dc-ink)!important}
+/* iPhone/Safari: scorrimento che si ferma al footer (niente html come contenitore di scroll, niente rimbalzo infinito) */
+html{overflow-x:clip!important;overscroll-behavior-y:none}
+body.um-page{overflow:visible!important;overflow-x:clip!important}
+/* Barra mobile del sito: con "Nascondi" attivo (Impostazioni → Collage App) sparisce, altrimenti il footer lascia spazio sotto */
+@media (max-width:1023px){body.um-page:not(.dc-hide-bar) .site-footer2{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}}
+body.dc-hide-bar .dc-bar{display:none!important}
+body.dc-hide-bar .site-footer2{padding-bottom:env(safe-area-inset-bottom,0px)!important}

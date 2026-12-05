@@ -1,0 +1,14 @@
+/* Accesso e registrazione dentro l'app: pagina pulita, stile del sito. */
+html,body{margin:0;background:#fff;color:#1d1c1a;font-family:Syne,Arial,Helvetica,sans-serif}
+body.dc-auth{min-height:100vh;min-height:100dvh}
+.dc-auth-wrap{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
+.dc-auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.dc-auth-brand img{width:56px;height:56px;border-radius:14px;flex:none}
+.dc-auth-brand strong{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.dc-auth-brand span{display:block;font-size:13px;color:#6f695f;line-height:1.35;margin-top:2px}
+.dc-auth h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 18px}
+.dc-auth .um.um-login,.dc-auth .um.um-register,.dc-auth .um.um-password{margin:0 0 8px!important}
+.dc-auth .dc-langs{margin:22px auto 14px;padding:0}
+.dc-auth-site{display:block;text-align:center;font-size:13px;color:#6f695f;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#e2ddd4}
+.dc-auth-site:hover{color:#1d1c1a;text-decoration-color:#c8a96a}
+@media (max-width:520px){.dc-auth h1{font-size:26px}.dc-auth .um.um-login,.dc-auth .um.um-register{padding:24px 18px 20px!important}}
