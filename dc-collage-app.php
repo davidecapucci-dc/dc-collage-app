@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: DC Collage App
- * Description: Editor di collage a strisce e griglia (foto e video, JPG e MP4 per Instagram) riservato agli utenti registrati. Pagina: /collage-app/ · Shortcode: [dc_collage_link]
+ * Description: Editor di collage a strisce e griglia (foto e video, JPG e MP4 per Instagram) riservato agli utenti registrati. Pagina: /dcollage/ · Shortcode: [dc_collage_link]
  * Version: 1.10.0
  * Author: Davide Capucci
  * Requires at least: 6.2
@@ -18,14 +18,16 @@ final class DC_Collage_App {
 	const LANGS       = array( 'en' => 'en_US', 'it' => 'it_IT', 'de' => 'de_DE', 'fr' => 'fr_FR', 'es' => 'es_ES', 'pt' => 'pt_BR' );
 	const LANG_NAMES  = array( 'en' => 'English', 'it' => 'Italiano', 'de' => 'Deutsch', 'fr' => 'Français', 'es' => 'Español', 'pt' => 'Português' );
 	/** Pagine (slug) che seguono la lingua dell'utente: app + pagine di Ultimate Member. */
-	const LANG_PATHS  = array( 'collage-app', 'accedi', 'sign-in', 'register', 'account', 'user', 'password-reset', 'logout', 'members' );
-	const SLUG        = 'collage-app';
+	const LANG_PATHS  = array( 'dcollage', 'collage-app', 'accedi', 'sign-in', 'register', 'account', 'user', 'password-reset', 'logout', 'members' );
+	const SLUG        = 'dcollage';
+	const OLD_SLUG    = 'collage-app'; // vecchio indirizzo: si porta al nuovo con un reindirizzamento.
 	const META        = 'dc_collage_models';
 	const MAX_MODELS  = 50;
 	const MAX_BYTES   = 400000; // circa 400 KB per utente, al massimo.
 	const NS          = 'dc-collage/v1';
 
 	public static function init() {
+		add_action( 'init', array( __CLASS__, 'migrate_slug' ), 5 );
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_render_app' ), 1 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
 		add_shortcode( 'dc_collage_link', array( __CLASS__, 'shortcode_link' ) );
@@ -42,8 +44,23 @@ final class DC_Collage_App {
 		);
 	}
 
-	/** Crea la pagina /collage-app/ se non esiste. */
+	/** Rinomina la pagina esistente da /collage-app/ a /dcollage/ (una sola volta; i sotto-indirizzi login e signup la seguono). */
+	public static function migrate_slug() {
+		if ( get_option( 'dc_collage_slug_migrated' ) === self::SLUG ) {
+			return;
+		}
+		$id   = (int) get_option( 'dc_collage_page_id' );
+		$page = $id ? get_post( $id ) : get_page_by_path( self::OLD_SLUG );
+		if ( $page && 'page' === $page->post_type && ! $page->post_parent && self::OLD_SLUG === $page->post_name && ! get_page_by_path( self::SLUG ) ) {
+			wp_update_post( array( 'ID' => $page->ID, 'post_name' => self::SLUG ) );
+			update_option( 'dc_collage_page_id', $page->ID );
+		}
+		update_option( 'dc_collage_slug_migrated', self::SLUG );
+	}
+
+	/** Crea la pagina /dcollage/ se non esiste. */
 	public static function activate() {
+		self::migrate_slug();
 		$page = get_page_by_path( self::SLUG );
 		if ( ! $page ) {
 			$id = wp_insert_post(
@@ -67,6 +84,9 @@ final class DC_Collage_App {
 		$id = (int) get_option( 'dc_collage_page_id' );
 		if ( ! $id ) {
 			$p  = get_page_by_path( self::SLUG );
+			if ( ! $p ) {
+				$p = get_page_by_path( self::OLD_SLUG );
+			}
 			$id = $p ? $p->ID : 0;
 		}
 		return $id;

@@ -74,7 +74,7 @@ final class DC_Collage_PWA {
 		return $h;
 	}
 
-	/** Registrazione del service worker (solo dentro /collage-app/). */
+	/** Registrazione del service worker (solo dentro /dcollage/). */
 	public static function sw_script() {
 		return '<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register(' . wp_json_encode( self::app_url( 'sw.js' ) ) . ',{scope:' . wp_json_encode( self::app_path() ) . '}).catch(function(){});});}</script>';
 	}
@@ -84,8 +84,8 @@ final class DC_Collage_PWA {
 	public static function serve_static() {
 		$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH );
 		$base = self::app_path();
-		// Vecchio indirizzo (/collage-app/...): porta al nuovo, così le app già installate continuano a funzionare.
-		$old = (string) wp_parse_url( home_url( '/' . DC_Collage_App::SLUG . '/' ), PHP_URL_PATH );
+		// Vecchio indirizzo (/collage-app/...): porta al nuovo (/dcollage/...), così le app già installate continuano a funzionare.
+		$old = (string) wp_parse_url( home_url( '/' . DC_Collage_App::OLD_SLUG . '/' ), PHP_URL_PATH );
 		if ( $old !== $base && 0 === strpos( $path, $old ) ) {
 			$qs = ! empty( $_SERVER['QUERY_STRING'] ) ? '?' . wp_unslash( $_SERVER['QUERY_STRING'] ) : '';
 			wp_safe_redirect( home_url( '/' . DC_Collage_App::app_slug() . '/' . ltrim( substr( $path, strlen( $old ) ), '/' ) ) . $qs, 301 );
@@ -181,7 +181,7 @@ JS;
 		'signup' => array( 'title' => 'Sign up', 'core' => 'register' ),
 	);
 
-	/** Crea /collage-app/login/ e /collage-app/signup/ (pagine figlie) se mancano. */
+	/** Crea /dcollage/login/ e /dcollage/signup/ (pagine figlie) se mancano. */
 	public static function ensure_pages() {
 		if ( get_option( 'dc_collage_auth_pages_v' ) === DC_Collage_App::VERSION ) {
 			return;
