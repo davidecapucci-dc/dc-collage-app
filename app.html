@@ -331,6 +331,13 @@ textarea{resize:vertical;min-height:56px;font-weight:700;font-size:16px}
           </div>
           <div class="row" id="fxBox" hidden>
             <div class="lab">Filtri e colore</div>
+            <div class="row" id="lutBox">
+              <div class="lab">Log → Rec.709</div>
+              <div class="chips" id="lutPre"></div>
+              <div id="lutHint" hidden style="font-size:12px;color:var(--muted);line-height:1.4"></div>
+              <div class="row" id="lutKRow" hidden><div class="lab">Intensità LUT <span id="lutKOut">100</span></div><input type="range" id="lutK" min="0" max="100" step="1" value="100"></div>
+              <div class="inline"><button class="btn" id="lutLoad">Carica LUT .cube</button></div>
+            </div>
             <div class="chips" id="fxPre"></div>
             <div class="row"><div class="lab">Luminosità <span id="fxBOut">0</span></div><input type="range" id="fxB" min="-50" max="50" step="1" value="0"></div>
             <div class="row"><div class="lab">Contrasto <span id="fxCOut">0</span></div><input type="range" id="fxC" min="-50" max="50" step="1" value="0"></div>
@@ -506,6 +513,7 @@ textarea{resize:vertical;min-height:56px;font-weight:700;font-size:16px}
 </div>
 <input type="file" id="fileOne" accept="image/*,video/*" hidden>
 <input type="file" id="fileMany" accept="image/*,video/*" multiple hidden>
+<input type="file" id="lutFile" accept=".cube,text/plain" hidden>
 
 
 <div class="pfo" id="mt" hidden role="dialog" aria-modal="true" aria-label="I miei modelli">
@@ -904,6 +912,19 @@ window.DC_I18N={
 'Vedi tutti ({n})':['View all ({n})','Alle anzeigen ({n})','Voir tous ({n})','Ver todos ({n})','Ver todos ({n})'],
 'Mostra meno':['Show less','Weniger anzeigen','Afficher moins','Mostrar menos','Mostrar menos'],
 'Questo dispositivo non può codificare l\'audio: video fluido ma senza audio':['This device cannot encode audio: smooth video, but without sound','Dieses Gerät kann keinen Ton kodieren: flüssiges Video, aber ohne Ton','Cet appareil ne peut pas encoder l\'audio : vidéo fluide mais sans son','Este dispositivo no puede codificar el audio: vídeo fluido pero sin sonido','Este dispositivo não consegue codificar o áudio: vídeo fluido, mas sem som'],
+'Nessuna':['None','Keine','Aucune','Ninguna','Nenhuma'],
+'Log generico (Insta360)':['Generic log (Insta360)','Generisches Log (Insta360)','Log générique (Insta360)','Log genérico (Insta360)','Log genérico (Insta360)'],
+'HLG (iPhone / Android HDR)':['HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)','HLG (iPhone / Android HDR)'],
+'suggerito':['suggested','empfohlen','suggéré','sugerido','sugerido'],
+'Intensità LUT':['LUT strength','LUT-Stärke','Intensité LUT','Intensidad LUT','Intensidade LUT'],
+'Carica LUT .cube':['Load .cube LUT','.cube-LUT laden','Importer une LUT .cube','Cargar LUT .cube','Carregar LUT .cube'],
+'LUT caricata: {n}':['LUT loaded: {n}','LUT geladen: {n}','LUT importée : {n}','LUT cargada: {n}','LUT carregada: {n}'],
+'Serve una LUT 3D: le LUT 1D non sono supportate':['A 3D LUT is required: 1D LUTs are not supported','Eine 3D-LUT ist nötig: 1D-LUTs werden nicht unterstützt','Une LUT 3D est requise : les LUT 1D ne sont pas prises en charge','Se necesita una LUT 3D: las LUT 1D no son compatibles','É preciso uma LUT 3D: LUTs 1D não são suportadas'],
+'File LUT non valido: serve un .cube 3D':['Invalid LUT file: a 3D .cube is required','Ungültige LUT-Datei: ein 3D-.cube ist nötig','Fichier LUT invalide : il faut un .cube 3D','Archivo LUT no válido: se necesita un .cube 3D','Arquivo LUT inválido: é preciso um .cube 3D'],
+'Rilevato HLG (video HDR): se appare spento o piatto, prova la conversione HLG':['HLG (HDR video) detected: if it looks dull or flat, try the HLG conversion','HLG (HDR-Video) erkannt: wirkt es matt oder flach, probiere die HLG-Umwandlung','HLG (vidéo HDR) détecté : s\'il paraît terne ou plat, essayez la conversion HLG','HLG (vídeo HDR) detectado: si se ve apagado o plano, prueba la conversión HLG','HLG (vídeo HDR) detectado: se parecer sem brilho ou plano, experimente a conversão HLG'],
+'Rilevato HDR10 (PQ): se appare spento o piatto, prova la conversione HDR10':['HDR10 (PQ) detected: if it looks dull or flat, try the HDR10 conversion','HDR10 (PQ) erkannt: wirkt es matt oder flach, probiere die HDR10-Umwandlung','HDR10 (PQ) détecté : s\'il paraît terne ou plat, essayez la conversion HDR10','HDR10 (PQ) detectado: si se ve apagado o plano, prueba la conversión HDR10','HDR10 (PQ) detectado: se parecer sem brilho ou plano, experimente a conversão HDR10'],
+'Gamut Rec.2020 senza HDR: potrebbe essere Apple Log, prova il profilo':['Rec.2020 gamut without HDR: it may be Apple Log, try the profile','Rec.2020-Gamut ohne HDR: könnte Apple Log sein, probiere das Profil','Gamut Rec.2020 sans HDR : peut-être Apple Log, essayez le profil','Gamut Rec.2020 sin HDR: podría ser Apple Log, prueba el perfil','Gamut Rec.2020 sem HDR: pode ser Apple Log, experimente o perfil'],
+'File DJI: se girato in D-Log M, scegli il profilo qui sopra':['DJI file: if shot in D-Log M, pick the profile above','DJI-Datei: wenn in D-Log M gefilmt, wähle oben das Profil','Fichier DJI : si tourné en D-Log M, choisissez le profil ci-dessus','Archivo DJI: si se grabó en D-Log M, elige el perfil de arriba','Arquivo DJI: se gravado em D-Log M, escolha o perfil acima'],
 'Filtri e colore':['Filters & colour','Filter & Farbe','Filtres et couleur','Filtros y color','Filtros e cor'],
 'Originale':['Original','Original','Original','Original','Original'],
 'B/N':['B/W','S/W','N&B','B/N','P&B'],
@@ -1057,7 +1078,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const $ = id => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
 
-function newPanel(){ return {media:null, zoom:1, ox:0, oy:0, bg:null, fx:null}; }
+function newPanel(){ return {media:null, zoom:1, ox:0, oy:0, bg:null, fx:null, lut:null}; }
 /* ---- filtri colore (per pannello) ---- */
 const FX_PRESETS=[
   {id:'none',n:'Originale',v:{b:0,c:0,s:0,g:0,sep:0,h:0}},
@@ -1081,8 +1102,158 @@ function fxMatrix(f){
   if(f.h){ const r=f.h*Math.PI/180, co=Math.cos(r), si=Math.sin(r); M=mul3([.213+co*.787-si*.213,.715-co*.715-si*.715,.072-co*.072+si*.928,.213-co*.213+si*.143,.715+co*.285+si*.140,.072-co*.072-si*.283,.213-co*.213-si*.787,.715-co*.715+si*.715,.072+co*.928+si*.072],M); }
   return M;
 }
+/* ---- LUT Log → Rec.709 (fase 1) ---- */
+/*LUTCORE-BEGIN*/
+const LUT_N=33;
+const PRIM={
+  r709:{r:[.64,.33],g:[.30,.60],b:[.15,.06],w:[.3127,.3290]},
+  r2020:{r:[.708,.292],g:[.170,.797],b:[.131,.046],w:[.3127,.3290]},
+  dgamut:{r:[.71,.31],g:[.21,.88],b:[.09,-.08],w:[.3127,.3290]}
+};
+const inv3=m=>{ const [a,b,c,d,e,f,g,h,i]=m, A=e*i-f*h, B=-(d*i-f*g), C=d*h-e*g, D=a*A+b*B+c*C;
+  return [A/D,-(b*i-c*h)/D,(b*f-c*e)/D,B/D,(a*i-c*g)/D,-(a*f-c*d)/D,C/D,-(a*h-b*g)/D,(a*e-b*d)/D]; };
+const mulV=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+function rgb2xyz(p){
+  const xyz=c=>[c[0]/c[1],1,(1-c[0]-c[1])/c[1]], R=xyz(p.r), G=xyz(p.g), B=xyz(p.b), W=xyz(p.w);
+  const M=[R[0],G[0],B[0],R[1],G[1],B[1],R[2],G[2],B[2]], S=mulV(inv3(M),W);
+  return [R[0]*S[0],G[0]*S[1],B[0]*S[2],R[1]*S[0],G[1]*S[1],B[1]*S[2],R[2]*S[0],G[2]*S[1],B[2]*S[2]];
+}
+const gamutTo709=name=>mul3(inv3(rgb2xyz(PRIM.r709)),rgb2xyz(PRIM[name]));
+/* curve di decodifica: segnale 0..1 → luce lineare di scena (0,18 = grigio medio) */
+const decDLog=y=>y<=0.14?(y-0.0929)/6.025:(Math.pow(10,(y-0.584555)/0.256663)-0.0108)/0.9892;
+const decApple=p=>{ const R0=-0.05641088,Rt=0.01,c=47.28711236,be=0.00964052,ga=0.08550479,de=0.69336945;
+  return p>=c*(Rt-R0)*(Rt-R0)?Math.pow(2,(p-de)/ga)-be:Math.sqrt(Math.max(0,p)/c)+R0; };
+const decGen=y=>Math.max(0,0.18*Math.pow(2,(y-0.45)/0.11)-0.003);
+const decHLG=e=>{ const a=0.17883277,b=0.28466892,c=0.55991073; return e<=0.5?e*e/3:(Math.exp((e-c)/a)+b)/12; };
+const decPQ=e=>{ const m1=2610/16384,m2=2523/4096*128,c1=3424/4096,c2=2413/4096*32,c3=2392/4096*32; const p=Math.pow(Math.max(e,0),1/m2);
+  return Math.pow(Math.max(p-c1,0)/(c2-c3*p),1/m1)*10000; };
+const LUT_PROFILES=[
+  {id:'dlogm',n:'DJI D-Log M',dec:decDLog,gamut:'r709',con:.3},
+  {id:'dlog',n:'DJI D-Log',dec:decDLog,gamut:'dgamut',con:.3},
+  {id:'alog',n:'Apple Log',dec:decApple,gamut:'r2020',con:.3},
+  {id:'ilog',n:'Log generico (Insta360)',dec:decGen,gamut:'r709',con:.3},
+  {id:'hlg',n:'HLG (iPhone / Android HDR)',hdr:'hlg',gamut:'r2020',con:0},
+  {id:'pq',n:'HDR10 (PQ)',hdr:'pq',gamut:'r2020',con:0}
+];
+const shoulder=x=>x<=0.8?x:0.8+0.2*Math.tanh((x-0.8)/0.2);
+const oetf=x=>x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055;
+function buildLut(id,N){
+  const P=LUT_PROFILES.find(q=>q.id===id); if(!P) return null; N=N||LUT_N;
+  const G=gamutTo709(P.gamut), out=new Uint8ClampedArray(N*N*N*4); let o=0;
+  for(let b=0;b<N;b++) for(let g=0;g<N;g++) for(let r=0;r<N;r++){
+    let v;
+    if(P.hdr==='hlg'){
+      const e=[decHLG(r/(N-1)),decHLG(g/(N-1)),decHLG(b/(N-1))], ys=0.2627*e[0]+0.678*e[1]+0.0593*e[2], k=Math.pow(Math.max(ys,1e-6),0.2)*1000/203;
+      v=[e[0]*k,e[1]*k,e[2]*k];
+    } else if(P.hdr==='pq'){ v=[decPQ(r/(N-1))/203,decPQ(g/(N-1))/203,decPQ(b/(N-1))/203]; }
+    else v=[P.dec(r/(N-1)),P.dec(g/(N-1)),P.dec(b/(N-1))];
+    v=mulV(G,v);
+    for(let k=0;k<3;k++){ let x=oetf(Math.min(1,shoulder(Math.max(0,v[k])))); if(P.con){ const s=x*x*(3-2*x); x+=P.con*(s-x); } out[o++]=Math.round(Math.max(0,Math.min(1,x))*255); }
+    out[o++]=255;
+  }
+  return {id,name:P.n,size:N,rgba:out};
+}
+/* .cube (Adobe/Resolve): solo 3D, dominio 0..1; il rosso varia più in fretta */
+function parseCube(text){
+  let N=0, title='', vals=[];
+  for(const raw of String(text).split(/\r?\n/)){
+    const ln=raw.trim(); if(!ln||ln[0]==='#') continue;
+    const p=ln.split(/\s+/), kw=p[0].toUpperCase();
+    if(kw==='TITLE'){ title=ln.slice(5).trim().replace(/^"|"$/g,''); continue; }
+    if(kw==='LUT_3D_SIZE'){ N=parseInt(p[1],10); continue; }
+    if(kw==='LUT_1D_SIZE') throw new Error('1d');
+    if(kw==='DOMAIN_MIN'){ if(p.slice(1).some(x=>+x!==0)) throw new Error('domain'); continue; }
+    if(kw==='DOMAIN_MAX'){ if(p.slice(1).some(x=>+x!==1)) throw new Error('domain'); continue; }
+    if(/^[A-Z_]+$/.test(kw)) continue;
+    if(p.length>=3){ const a=+p[0],b=+p[1],c=+p[2]; if(!isFinite(a+b+c)) throw new Error('data'); vals.push(a,b,c); }
+  }
+  if(!(N>=2&&N<=65)) throw new Error('size');
+  if(vals.length!==N*N*N*3) throw new Error('count');
+  const out=new Uint8ClampedArray(N*N*N*4);
+  for(let i=0,j=0,k=0;i<N*N*N;i++){ out[j++]=Math.round(Math.max(0,Math.min(1,vals[k++]))*255); out[j++]=Math.round(Math.max(0,Math.min(1,vals[k++]))*255); out[j++]=Math.round(Math.max(0,Math.min(1,vals[k++]))*255); out[j++]=255; }
+  return {name:title,size:N,rgba:out};
+}
+/* interpolazione trilineare su CPU (ripiego senza WebGL2): modifica d (RGBA) sul posto */
+function lutApplyCPU(d,L,k){
+  const N=L.size, T=L.rgba, s=(N-1)/255, N2=N*N;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i]*s, g=d[i+1]*s, b=d[i+2]*s;
+    const r0=Math.min(N-2,r|0), g0=Math.min(N-2,g|0), b0=Math.min(N-2,b|0), fr=r-r0, fg=g-g0, fb=b-b0;
+    const base=(b0*N2+g0*N+r0)*4;
+    for(let c=0;c<3;c++){
+      const i000=base+c, i100=i000+4, i010=i000+N*4, i110=i010+4, i001=i000+N2*4, i101=i001+4, i011=i001+N*4, i111=i011+4;
+      const c00=T[i000]*(1-fr)+T[i100]*fr, c10=T[i010]*(1-fr)+T[i110]*fr, c01=T[i001]*(1-fr)+T[i101]*fr, c11=T[i011]*(1-fr)+T[i111]*fr;
+      const v=(c00*(1-fg)+c10*fg)*(1-fb)+(c01*(1-fg)+c11*fg)*fb;
+      d[i+c]=d[i+c]+(v-d[i+c])*k;
+    }
+  }
+}
+/*LUTCORE-END*/
+
+/* registro LUT: i dati stanno qui (non nello stato, così annulla/ripeti restano leggeri); il pannello salva solo {id,k} */
+const LUTS={}, CUSTOM=[];
+function lutGet(id){
+  if(!id) return null;
+  if(!LUTS[id]&&id.indexOf('cube:')!==0){ try{ LUTS[id]=buildLut(id); }catch(e){ LUTS[id]=null; } }
+  return LUTS[id]||null;
+}
+function lutAddCustom(L,name){
+  const id='cube:'+Date.now().toString(36)+CUSTOM.length; L.id=id; L.name=name; LUTS[id]=L; CUSTOM.push(id);
+  while(CUSTOM.length>6) delete LUTS[CUSTOM.shift()];
+  return id;
+}
+/* WebGL2: texture 3D con interpolazione trilineare, tutto sulla GPU */
+let GLS=null;
+function glInit(){
+  if(GLS!==null) return GLS; GLS=false;
+  try{
+    const cvs=document.createElement('canvas'); cvs.width=cvs.height=2;
+    const gl=cvs.getContext('webgl2',{alpha:false,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false}); if(!gl) return GLS;
+    const mk=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const pr=gl.createProgram();
+    gl.attachShader(pr,mk(gl.VERTEX_SHADER,'#version 300 es\nin vec2 p; out vec2 uv; void main(){ uv=vec2(p.x*.5+.5,.5-p.y*.5); gl_Position=vec4(p,0.,1.); }'));
+    gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float; precision highp sampler3D; in vec2 uv; out vec4 o; uniform sampler2D T; uniform sampler3D L; uniform float N,K;\nvoid main(){ vec3 c=clamp(texture(T,uv).rgb,0.,1.); vec3 m=texture(L,(c*(N-1.)+.5)/N).rgb; o=vec4(mix(c,m,K),1.); }'));
+    gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const tex=(unit,target)=>{ const t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(target,t);
+      gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(target,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(target,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); if(target===gl.TEXTURE_3D) gl.texParameteri(target,gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE); return t; };
+    const tSrc=tex(0,gl.TEXTURE_2D);
+    gl.uniform1i(gl.getUniformLocation(pr,'T'),0); gl.uniform1i(gl.getUniformLocation(pr,'L'),1);
+    GLS={cvs,gl,tSrc,uN:gl.getUniformLocation(pr,'N'),uK:gl.getUniformLocation(pr,'K'),lutTex:new WeakMap(),tex};
+    cvs.addEventListener('webglcontextlost',e=>{ e.preventDefault(); GLS=false; });
+  }catch(e){ GLS=false; }
+  return GLS;
+}
+let lutScratch=null;
+/* Applica la LUT al media intero e restituisce un canvas della stessa proporzione di b (poi lo disegna fxDraw). */
+function lutPass(c,src,b,L,k){
+  const t=c.getTransform(), sc=Math.hypot(t.a,t.b)||1, G=glInit();
+  const cap=G?2560:1280, f=Math.min(1,cap/Math.max(b.w*sc,b.h*sc,1));
+  const w=Math.max(2,Math.round(b.w*sc*f)), h=Math.max(2,Math.round(b.h*sc*f));
+  if(!lutScratch) lutScratch=document.createElement('canvas');
+  if(lutScratch.width!==w||lutScratch.height!==h){ lutScratch.width=w; lutScratch.height=h; }
+  const x=lutScratch.getContext('2d',{willReadFrequently:!G}); x.imageSmoothingQuality='high'; x.drawImage(src,0,0,w,h);   // riduzione di qualità prima della LUT
+  if(G){
+    try{
+      const gl=G.gl; if(G.cvs.width!==w||G.cvs.height!==h){ G.cvs.width=w; G.cvs.height=h; } gl.viewport(0,0,w,h);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,G.tSrc); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,lutScratch);
+      let lt=G.lutTex.get(L);
+      if(!lt){ lt=G.tex(1,gl.TEXTURE_3D); gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,L.size,L.size,L.size,0,gl.RGBA,gl.UNSIGNED_BYTE,L.rgba); G.lutTex.set(L,lt); }
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D,lt);
+      gl.uniform1f(G.uN,L.size); gl.uniform1f(G.uK,k); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      return G.cvs;
+    }catch(e){ GLS=false; }
+  }
+  const id=x.getImageData(0,0,w,h); lutApplyCPU(id.data,L,k); x.putImageData(id,0,0);
+  return lutScratch;
+}
 let fxTmp=null;
-function fxDraw(c,src,b,f){
+function fxDraw(c,src,b,f,lt){
+  const LU=(lt&&lt.k>0)?lutGet(lt.id):null;
+  if(LU){ try{ src=lutPass(c,src,b,LU,lt.k/100); }catch(e){} }
   if(fxNone(f)){ c.drawImage(src,b.x,b.y,b.w,b.h); return; }
   if(CTXF){ c.save(); c.filter=fxCss(f); c.drawImage(src,b.x,b.y,b.w,b.h); c.restore(); return; }
   /* browser senza filtri sul canvas: si calcola a mano */
@@ -1195,7 +1366,7 @@ function draw(c, s, offX, ui, vw){
     if (p.media && p.media.ready){
       if(DO.noVideo&&isV){ c.restore(); return; }
       const b=mediaBox(p,r);
-      try{ fxDraw(c,p.media.live||p.media.el,b,p.fx); }catch(e){}
+      try{ fxDraw(c,p.media.live||p.media.el,b,p.fx,p.lut); }catch(e){}
     } else if (ui && !p.bg){
       const hue=(205+r.i*37)%360;
       const gr=c.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
@@ -1214,7 +1385,7 @@ function draw(c, s, offX, ui, vw){
     if(DO.onlyVideo&&!isV) return;
     c.save(); c.beginPath(); c.rect(r.x,r.y,r.w,r.h); c.clip();
     if(!DO.onlyVideo){ c.fillStyle=S.sl[pn.from].gapColor; c.fillRect(r.x,r.y,r.w,r.h); }
-    if (pn.media && pn.media.ready){ if(!(DO.noVideo&&isV)){ const b=mediaBox(pn,r); try{ fxDraw(c,pn.media.live||pn.media.el,b,pn.fx); }catch(e){} } }
+    if (pn.media && pn.media.ready){ if(!(DO.noVideo&&isV)){ const b=mediaBox(pn,r); try{ fxDraw(c,pn.media.live||pn.media.el,b,pn.fx,pn.lut); }catch(e){} } }
     else if (ui){
       const gr=c.createLinearGradient(r.x,r.y,r.x+r.w,r.y);
       gr.addColorStop(0,'hsl(205 22% 18%)'); gr.addColorStop(1,'hsl(330 24% 16%)');
@@ -1502,6 +1673,7 @@ function loadFile(file,ref,doSel=true){
     v.addEventListener('timeupdate',()=>{ if(m.tout&&v.currentTime>=m.tout){ v.currentTime=m.tin||0; } if(!v.paused) syncMedia(); });
     if(v.requestVideoFrameCallback){ const chk=()=>{ if(m.tout&&v.currentTime>=m.tout-0.03) v.currentTime=m.tin||0; v.requestVideoFrameCallback(chk); }; v.requestVideoFrameCallback(chk); }
     v.src=url; v.load(); kick();
+    probeLog(file).then(h=>{ if(h&&p.media===m){ m.logHint=h; syncMedia(); } }).catch(()=>{});
   } else {
     const img=new Image(); const m={type:'image',el:img,url,ready:false,iw:1,ih:1,name:file.name,refs:1}; p.media=m;
     img.onload=()=>{ m.iw=img.naturalWidth; m.ih=img.naturalHeight; m.ready=true; render(); syncMedia(); };
@@ -1699,6 +1871,7 @@ function syncFx(p){
   const f=p.fx||{b:0,c:0,s:0,g:0,sep:0,h:0};
   $('fxB').value=f.b||0; $('fxC').value=f.c||0; $('fxS').value=f.s||0;
   const sg=v=>(v>0?'+':'')+v; $('fxBOut').textContent=sg(f.b||0); $('fxCOut').textContent=sg(f.c||0); $('fxSOut').textContent=sg(f.s||0);
+  syncLut(p);
   const box=$('fxPre'); box.innerHTML='';
   FX_PRESETS.forEach(pr=>{ const on=pr.id==='none'?fxNone(f):['b','c','s','g','sep','h'].every(k=>(f[k]||0)===pr.v[k]);
     const b=document.createElement('button'); b.className='chip'; b.textContent=tr(pr.n); b.setAttribute('aria-pressed',on); b.onclick=()=>setFx(()=>Object.assign({},pr.v)); box.appendChild(b); });
@@ -1710,8 +1883,58 @@ function setFx(fn,all){
   syncMedia(); render();
 }
 ['B','C','S'].forEach(k=>{ $('fx'+k).oninput=e=>setFx(f=>Object.assign({b:0,c:0,s:0,g:0,sep:0,h:0},f,{[k.toLowerCase()]:+e.target.value})); });
-$('fxReset').onclick=()=>setFx(()=>null);
-$('fxAll').onclick=()=>{ const f=selPanel().p.fx; setFx(()=>f?Object.assign({},f):null,true); };
+$('fxReset').onclick=()=>{ setFx(()=>null); setLut(()=>null); };
+$('fxAll').onclick=()=>{ const sp=selPanel(), f=sp.p.fx, l=sp.p.lut; setFx(()=>f?Object.assign({},f):null,true); setLut(()=>l?Object.assign({},l):null,true); };
+/* ---- Log → Rec.709: scelta profilo, intensità, .cube dell'utente, suggerimento dal file ---- */
+function setLut(fn,all){
+  const sp=selPanel(); const list=(all&&!sp.pano)?sp.sl.panels.slice(0,sp.n):[sp.p];
+  list.forEach(p=>{ const n=fn(p.lut||null); p.lut=(n&&n.id&&lutGet(n.id))?n:null; });
+  syncMedia(); render();
+}
+function syncLut(p){
+  const cur=p.lut&&p.lut.id||'', hint=p.media&&p.media.logHint, box=$('lutPre'); box.innerHTML='';
+  const items=[{id:'',n:'Nessuna'}].concat(LUT_PROFILES,CUSTOM.map(id=>({id,n:LUTS[id].name||'LUT .cube',custom:true})));
+  items.forEach(pr=>{
+    const b=document.createElement('button'); b.className='chip'; b.textContent=pr.custom?pr.n:tr(pr.n); b.setAttribute('aria-pressed',pr.id===cur);
+    if(hint&&hint.id===pr.id&&!cur){ const sm=document.createElement('small'); sm.textContent=tr('suggerito'); b.appendChild(sm); }
+    b.onclick=()=>setLut(old=>pr.id?{id:pr.id,k:old?old.k:100}:null); box.appendChild(b); });
+  $('lutKRow').hidden=!cur; $('lutK').value=p.lut?p.lut.k:100; $('lutKOut').textContent=(p.lut?p.lut.k:100)+'%';
+  const h=$('lutHint'); h.hidden=!(hint&&!cur); if(!h.hidden) h.textContent=tr(hint.why);
+}
+$('lutK').oninput=e=>setLut(old=>old?{id:old.id,k:+e.target.value}:old);
+$('lutLoad').onclick=()=>{ $('lutFile').value=''; $('lutFile').click(); };
+$('lutFile').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    if(f.size>12e6) throw new Error('big');
+    const L=parseCube(await f.text()), id=lutAddCustom(L,(L.name||f.name.replace(/\.cube$/i,'')).slice(0,24));
+    setLut(()=>({id,k:100})); toast(tr('LUT caricata: {n}',{n:LUTS[id].name}));
+  }catch(err){ toast(tr(err&&err.message==='1d'?'Serve una LUT 3D: le LUT 1D non sono supportate':'File LUT non valido: serve un .cube 3D')); }
+});
+/* il file dice se è HDR: si legge solo il riquadro "colr" dentro moov (pochi KB), senza caricare il video */
+async function probeLog(file){
+  const rd=async(a,n)=>new DataView(await file.slice(a,Math.min(file.size,a+n)).arrayBuffer());
+  let pos=0, moov=null;
+  for(let i=0;i<64&&pos+8<=file.size;i++){
+    const v=await rd(pos,16); let sz=v.getUint32(0); const ty=String.fromCharCode(v.getUint8(4),v.getUint8(5),v.getUint8(6),v.getUint8(7));
+    if(sz===1) sz=v.getUint32(8)*4294967296+v.getUint32(12); else if(sz===0) sz=file.size-pos;
+    if(sz<8) break; if(ty==='moov'){ moov=[pos,sz]; break; } pos+=sz;
+  }
+  if(moov){
+    const u=new Uint8Array(await file.slice(moov[0],moov[0]+Math.min(moov[1],6e6)).arrayBuffer());
+    for(let i=0;i<u.length-16;i++){
+      if(u[i]===99&&u[i+1]===111&&u[i+2]===108&&u[i+3]===114&&u[i+4]===110&&u[i+5]===99&&u[i+6]===108&&u[i+7]===120){   // "colr" "nclx"
+        const prim=(u[i+8]<<8)|u[i+9], trc=(u[i+10]<<8)|u[i+11];
+        if(trc===18) return {id:'hlg',why:'Rilevato HLG (video HDR): se appare spento o piatto, prova la conversione HLG'};
+        if(trc===16) return {id:'pq',why:'Rilevato HDR10 (PQ): se appare spento o piatto, prova la conversione HDR10'};
+        if(prim===9) return {id:'alog',why:'Gamut Rec.2020 senza HDR: potrebbe essere Apple Log, prova il profilo'};
+        break;
+      }
+    }
+  }
+  if(/^DJI_/i.test(file.name)) return {id:'dlogm',why:'File DJI: se girato in D-Log M, scegli il profilo qui sopra'};
+  return null;
+}
 /* taglio */
 function trimSet(which,val){
   const p=curPanel(); if(!(p&&p.media&&p.media.type==='video')) return; const m=p.media, d=m.dur||0; if(!d) return;
