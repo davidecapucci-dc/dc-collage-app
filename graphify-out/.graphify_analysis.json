@@ -1,0 +1,159 @@
+{
+  "communities": {
+    "0": [
+      "dc_collage_app_dc_collage_app_um_pages_setup",
+      "pwa",
+      "pwa_dc_collage_pwa",
+      "pwa_dc_collage_pwa_admin_menu",
+      "pwa_dc_collage_pwa_app_path",
+      "pwa_dc_collage_pwa_app_url",
+      "pwa_dc_collage_pwa_auth_url",
+      "pwa_dc_collage_pwa_build_icons",
+      "pwa_dc_collage_pwa_current_auth",
+      "pwa_dc_collage_pwa_ensure_pages",
+      "pwa_dc_collage_pwa_form_id",
+      "pwa_dc_collage_pwa_head_tags",
+      "pwa_dc_collage_pwa_icon_urls",
+      "pwa_dc_collage_pwa_init",
+      "pwa_dc_collage_pwa_keep_only_um_assets",
+      "pwa_dc_collage_pwa_long_sessions",
+      "pwa_dc_collage_pwa_maybe_render_auth",
+      "pwa_dc_collage_pwa_nocache",
+      "pwa_dc_collage_pwa_opts",
+      "pwa_dc_collage_pwa_register_settings",
+      "pwa_dc_collage_pwa_robots",
+      "pwa_dc_collage_pwa_sanitize",
+      "pwa_dc_collage_pwa_send_manifest",
+      "pwa_dc_collage_pwa_send_sw",
+      "pwa_dc_collage_pwa_serve_static",
+      "pwa_dc_collage_pwa_settings_page",
+      "pwa_dc_collage_pwa_sw_script",
+      "pwa_dc_collage_pwa_t"
+    ],
+    "1": [
+      "dc_collage_app",
+      "dc_collage_app_dc_collage_app",
+      "dc_collage_app_dc_collage_app_activate",
+      "dc_collage_app_dc_collage_app_app_slug",
+      "dc_collage_app_dc_collage_app_append_switcher",
+      "dc_collage_app_dc_collage_app_current_lang",
+      "dc_collage_app_dc_collage_app_filter_locale",
+      "dc_collage_app_dc_collage_app_from_locale",
+      "dc_collage_app_dc_collage_app_get_models",
+      "dc_collage_app_dc_collage_app_init",
+      "dc_collage_app_dc_collage_app_is_lang_request",
+      "dc_collage_app_dc_collage_app_is_um_page",
+      "dc_collage_app_dc_collage_app_link",
+      "dc_collage_app_dc_collage_app_maybe_render_app",
+      "dc_collage_app_dc_collage_app_migrate_slug",
+      "dc_collage_app_dc_collage_app_out",
+      "dc_collage_app_dc_collage_app_page_id",
+      "dc_collage_app_dc_collage_app_print_um_css",
+      "dc_collage_app_dc_collage_app_register_routes",
+      "dc_collage_app_dc_collage_app_request_path_slug",
+      "dc_collage_app_dc_collage_app_rest_list",
+      "dc_collage_app_dc_collage_app_shortcode_link",
+      "dc_collage_app_dc_collage_app_switcher_html",
+      "dc_collage_app_dc_collage_app_title_for_page",
+      "dc_collage_app_dc_collage_app_translate_doc_title",
+      "dc_collage_app_dc_collage_app_translate_title",
+      "dc_collage_app_dc_collage_app_um_gettext"
+    ],
+    "2": [
+      "profile",
+      "profile_dc_collage_profile",
+      "profile_dc_collage_profile_admin_box",
+      "profile_dc_collage_profile_admin_save",
+      "profile_dc_collage_profile_base_url",
+      "profile_dc_collage_profile_dir",
+      "profile_dc_collage_profile_err",
+      "profile_dc_collage_profile_forget",
+      "profile_dc_collage_profile_init",
+      "profile_dc_collage_profile_me_data",
+      "profile_dc_collage_profile_photo_url",
+      "profile_dc_collage_profile_ratio",
+      "profile_dc_collage_profile_redirect_um_pages",
+      "profile_dc_collage_profile_remove",
+      "profile_dc_collage_profile_rest_get",
+      "profile_dc_collage_profile_routes",
+      "profile_dc_collage_profile_store",
+      "profile_dc_collage_profile_wipe"
+    ],
+    "3": [
+      "profile_dc_collage_profile_rest_delete",
+      "profile_dc_collage_profile_rest_password",
+      "profile_dc_collage_profile_rest_photo",
+      "profile_dc_collage_profile_rest_photo_remove",
+      "profile_dc_collage_profile_rest_save",
+      "profile_php_wp_rest_request"
+    ],
+    "4": [
+      "tools_make_luts",
+      "tools_make_luts_fs",
+      "tools_make_luts_jobs",
+      "tools_make_luts_load",
+      "tools_make_luts_path",
+      "tools_make_luts_zlib"
+    ],
+    "5": [
+      "dc_collage_app_dc_collage_app_rest_delete",
+      "dc_collage_app_dc_collage_app_rest_lang",
+      "dc_collage_app_dc_collage_app_rest_save",
+      "dc_collage_app_php_wp_rest_request"
+    ],
+    "6": [
+      "um_strings"
+    ]
+  },
+  "cohesion": {
+    "0": 0.07142857142857142,
+    "1": 0.07407407407407407,
+    "2": 0.1111111111111111,
+    "3": 0.3333333333333333,
+    "4": 0.3333333333333333,
+    "5": 0.5,
+    "6": 1.0
+  },
+  "gods": [
+    {
+      "id": "dc_collage_app_dc_collage_app",
+      "label": "DC_Collage_App",
+      "degree": 35
+    },
+    {
+      "id": "pwa_dc_collage_pwa",
+      "label": "DC_Collage_PWA",
+      "degree": 29
+    },
+    {
+      "id": "profile_dc_collage_profile",
+      "label": "DC_Collage_Profile",
+      "degree": 22
+    },
+    {
+      "id": "tools_make_luts_fs",
+      "label": "fs",
+      "degree": 1
+    },
+    {
+      "id": "tools_make_luts_zlib",
+      "label": "zlib",
+      "degree": 1
+    },
+    {
+      "id": "tools_make_luts_path",
+      "label": "path",
+      "degree": 1
+    },
+    {
+      "id": "tools_make_luts_jobs",
+      "label": "jobs",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

@@ -1,0 +1,67 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1796980711.0590699,
+    "ast_hash": "d9f2894ebc8eaeea5a8f5b1b98395fb9",
+    "semantic_hash": "d9f2894ebc8eaeea5a8f5b1b98395fb9"
+  },
+  "dc-collage-app.php": {
+    "mtime": 1796477960.8514748,
+    "ast_hash": "972ec7afcf07723cb52c663c9d8d7dd8",
+    "semantic_hash": "972ec7afcf07723cb52c663c9d8d7dd8"
+  },
+  "profile.php": {
+    "mtime": 1795883725.0,
+    "ast_hash": "b1a301b62c6e953cd4cedd296ec01578",
+    "semantic_hash": "b1a301b62c6e953cd4cedd296ec01578"
+  },
+  "pwa.php": {
+    "mtime": 1796477834.755043,
+    "ast_hash": "8b5bd7da4c3ef9d43b68b039d58c3e57",
+    "semantic_hash": "8b5bd7da4c3ef9d43b68b039d58c3e57"
+  },
+  "tools/make-luts.js": {
+    "mtime": 1796477770.5390787,
+    "ast_hash": "51a9a4f92ce5ff32f7f55419bd0d4671",
+    "semantic_hash": "51a9a4f92ce5ff32f7f55419bd0d4671"
+  },
+  "um-strings.php": {
+    "mtime": 1794754593.0,
+    "ast_hash": "8e9e738e952d39a2f0d993ecbca7fc21",
+    "semantic_hash": "8e9e738e952d39a2f0d993ecbca7fc21"
+  },
+  "CLAUDE.md": {
+    "mtime": 1796980711.0587375,
+    "ast_hash": "82efb97a359f5c7290bf2513d14686be",
+    "semantic_hash": ""
+  },
+  "app.html": {
+    "mtime": 1796477829.5087628,
+    "ast_hash": "d53ebc514383d2f3fbda8b370383861d",
+    "semantic_hash": ""
+  },
+  "icons/apple-touch-icon.png": {
+    "mtime": 1794758230.0,
+    "ast_hash": "e29cf55ba3df1cbf731acd9a227e1171",
+    "semantic_hash": ""
+  },
+  "icons/favicon-64.png": {
+    "mtime": 1794758230.0,
+    "ast_hash": "f87c499d611a3ebd3faf0a4e73de920f",
+    "semantic_hash": ""
+  },
+  "icons/icon-192.png": {
+    "mtime": 1794758230.0,
+    "ast_hash": "727ac0e04c882305ce33f4efc64cb0ed",
+    "semantic_hash": ""
+  },
+  "icons/icon-512.png": {
+    "mtime": 1794758230.0,
+    "ast_hash": "aadc739830a66a044bec6ef2fe6d678d",
+    "semantic_hash": ""
+  },
+  "icons/icon-maskable-512.png": {
+    "mtime": 1794758230.0,
+    "ast_hash": "b049c6b7e4b451ddbdc659f706cd33ee",
+    "semantic_hash": ""
+  }
+}
